@@ -29,3 +29,9 @@ smoothsea45/PK-IVIVC-Simulator의 최신 main에서 [개발 지침](AGENTS.md)�
 공개 저장소에는 합성 예시와 공개 가능한 문헌 메타데이터만 사용한다. 실제 시험 결과는 저장소 밖에 둔다. 원장과 커밋 이력도 공개되므로 비공개 배치 번호나 사내 파일 경로를 기록하지 않는다.
 
 웹 데모는 아직 배포하지 않았다. 임의 파일, 붙여넣기, 사용자 수치 입력 기능을 포함하지 않는다.
+
+## 다음 개발 작업
+
+[공통 시작 프롬프트](docs/NEXT_TASK.md) · [GUI 비교안](docs/GUI_OPTIONS.md) · [자동 검사 실행 내역](https://github.com/smoothsea45/PK-IVIVC-Simulator/actions/workflows/public-tests.yml)
+
+main 대상 PR과 main 푸시에서 Windows 및 Ubuntu의 Python 3.12로 공개 테스트를 실행한다. 수동 실행도 가능하다. 계산 테스트는 합성 사례를 사용하며 공개 문헌 원장의 구조도 확인한다. 사내 자료와 배포 환경은 검사하지 않는다. 자동 병합은 설정하지 않는다.
