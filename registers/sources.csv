@@ -1,1 +1,13 @@
 source_id,citation,doi_or_url,page,table_or_figure,extraction_method,review_status,notes
+SRC-TAM-MX1,Hernández Piña et al. Pharmaceutics 2026 18 1008,https://doi.org/10.3390/pharmaceutics18081008,3,Fig 1,metadata_only,hold,Dissolution
+SRC-TAM-MX2,Hernández Piña et al. Pharmaceutics 2026 18 1008,https://doi.org/10.3390/pharmaceutics18081008,6,Fig 3B,metadata_only,hold,Fasting PK only
+SRC-TAM-MX3,Hernández Piña et al. Pharmaceutics 2026 18 1008,https://doi.org/10.3390/pharmaceutics18081008,16-17,Sections 4.1-4.2 and Fig 3 caption,metadata_only,hold,Same batches explicitly stated for fasting only. Tablet versus capsule conflict. Pellet status unconfirmed.
+SRC-TAM-MA1,Maeda et al. Int J Pharm 2011 408 84-90,https://doi.org/10.1016/j.ijpharm.2011.01.053,88,Fig 5,metadata_only,reviewed,Release
+SRC-TAM-MA2,Maeda et al. Int J Pharm 2011 408 84-90,https://doi.org/10.1016/j.ijpharm.2011.01.053,89,Fig 7,metadata_only,reviewed,PK
+SRC-TAM-MA3,Maeda et al. Int J Pharm 2011 408 84-90,https://doi.org/10.1016/j.ijpharm.2011.01.053,85 and 88-89,Section 2.6 and Figs 5/7/8 and Table 5,metadata_only,reviewed,Fasting in methods versus non-fasting in caption. Fig 8 is for F8 only.
+SRC-TAM-CH1,Cho et al. 2023 PMC10607519,https://pmc.ncbi.nlm.nih.gov/articles/PMC10607519/,,Fig 7A-B,metadata_only,reviewed,Separate pH experiments
+SRC-TAM-CH2,Cho et al. 2023 PMC10607519,https://pmc.ncbi.nlm.nih.gov/articles/PMC10607519/,,Fig 8,metadata_only,reviewed,PK
+SRC-TAM-CH3,Cho et al. 2023 PMC10607519,https://pmc.ncbi.nlm.nih.gov/articles/PMC10607519/,,Sections 2.2-2.3 and Figs 7-8,metadata_only,reviewed,Pellet ODT and Hanmi Tams capsule. No verified lot linkage.
+SRC-TAM-US1,US20060147531A1,https://patents.google.com/patent/US20060147531A1/en,,Examples 2 and 8 / Table 1 / Fig 1,metadata_only,reviewed,Human pellet PK. Matching dissolution series not verified.
+SRC-TAM-KR1,KR102391496B1,https://patents.google.com/patent/KR102391496B1/ko,,Fig 4a-c,metadata_only,reviewed,Pellet dissolution by batch. No matching clinical PK verified.
+SRC-TAM-FDA1,FDA NDA 020579 pediatric clinical pharmacology review,https://www.accessdata.fda.gov/drugsatfda_docs/pediatric/020579_Tamsulosin_Clinpharm_BPCA.pdf,,Section 2.2.3,metadata_only,reviewed,Flomax and Omnic dissolution comparison. Same batch PK linkage not verified.

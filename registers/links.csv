@@ -1,1 +1,9 @@
 pair_id,pk_profile_id,dissolution_profile_id,match_level,evidence_source_id,evidence_location,review_status,analysis_role,notes
+PAIR-TAM-MX-Test-D6.8,TAM-MX-Test-PK,TAM-MX-Test-D6.8,conflict,SRC-TAM-MX3,Sections 4.1-4.2 and Fig 3 caption,hold,,Same batch per section 4.2 but dosage form unresolved. Exclude.
+PAIR-TAM-MX-Omnic-OCAS-D6.8,TAM-MX-Omnic-OCAS-PK,TAM-MX-Omnic-OCAS-D6.8,conflict,SRC-TAM-MX3,Sections 4.1-4.2 and Fig 3 caption,hold,,Same batch per section 4.2 but dosage form unresolved. Exclude.
+PAIR-TAM-MA-F8-D7.2,TAM-MA-F8-PK,TAM-MA-F8-D7.2,same_formulation,SRC-TAM-MA3,Section 2.6 and Figs 5/7/8 and Table 5,hold,exploratory,Hold for food state conflict. No batch proof.
+PAIR-TAM-MA-Harnal-D7.2,TAM-MA-Harnal-PK,TAM-MA-Harnal-D7.2,same_formulation,SRC-TAM-MA3,Section 2.6 and Figs 5/7/8 and Table 5,hold,exploratory,Hold for food state conflict. No batch proof.
+PAIR-TAM-CH-ODT-D1.2,TAM-CH-ODT-PK,TAM-CH-ODT-D1.2,same_formulation,SRC-TAM-CH3,Sections 2.2-2.3 and Figs 7-8,reviewed,exploratory,No batch proof. No validation.
+PAIR-TAM-CH-ODT-D6.8,TAM-CH-ODT-PK,TAM-CH-ODT-D6.8,same_formulation,SRC-TAM-CH3,Sections 2.2-2.3 and Figs 7-8,reviewed,exploratory,No batch proof. No validation.
+PAIR-TAM-CH-Hanmi-Tams-D1.2,TAM-CH-Hanmi-Tams-PK,TAM-CH-Hanmi-Tams-D1.2,same_formulation,SRC-TAM-CH3,Sections 2.2-2.3 and Figs 7-8,reviewed,exploratory,No batch proof. No validation.
+PAIR-TAM-CH-Hanmi-Tams-D6.8,TAM-CH-Hanmi-Tams-PK,TAM-CH-Hanmi-Tams-D6.8,same_formulation,SRC-TAM-CH3,Sections 2.2-2.3 and Figs 7-8,reviewed,exploratory,No batch proof. No validation.
