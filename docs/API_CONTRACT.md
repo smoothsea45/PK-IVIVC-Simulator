@@ -14,7 +14,7 @@
 
 ## D15·D18 · 경계값과 사유
 
-첫 데이터 행은 1이다. ValueError에는 row 번호, 고정 필드명, 코드만 넣는다. 원값을 넣지 않는다. warnings는 중복 없는 고정 코드 목록으로, settings.missing_reasons는 미산출 지표 키별 코드 사전으로 반환한다. 위치가 필요한 경고는 settings.warning_details에 row, field, code를 기록한다. DIS-01의 기존 행 포함 경고는 CORE-01 통합 시 코드와 위치로 분리해 전달한다. 이전 형식은 화면 어댑터에서만 읽는다.
+첫 데이터 행은 1이다. ValueError에는 row 번호, 고정 필드명, 코드만 넣는다. 원값을 넣지 않는다. warnings는 중복 없는 고정 코드 목록으로, settings.missing_reasons는 미산출 지표 키별 코드 사전으로 반환한다. 위치가 필요한 경고는 settings.warning_details에 row, field, code를 기록한다. CORE-01부터 DIS 경고의 모든 발생 위치를 warning_details에 보존한다. PK의 BLQ와 결측 위치도 같은 형식으로 제공한다. time_h는 항상 시간 단위이며 분 단위 표는 입구에서 한 번만 변환한다.
 
 - 빈 입력은 EMPTY_PROFILE 오류다. 음수 농도는 NEGATIVE_CONCENTRATION 오류로 원자료 확인 전 계산을 중단한다.
 - observed 중 최초 최고점을 쓴다. 관측점이 없으면 Cmax와 Tmax는 NO_OBSERVATIONS다. BLQ 또는 missing이 하나라도 있으면 기본 AUC는 BLQ_OR_MISSING이다. 그 외 한 점이면 INSUFFICIENT_POINTS다. 첫 시점 전 외삽은 없다.

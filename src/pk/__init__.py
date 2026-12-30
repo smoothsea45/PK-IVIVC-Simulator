@@ -1,57 +1,25 @@
 """Single-profile NCA for the v0.1 PK contract. No I/O."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, Iterable
 from math import fsum, isfinite
+
+from ..core import error as _error, number as _number, profile
 
 _CONC = "concentration_ng_ml"
 _AUC = "auc_first_last_ng_h_ml"
 
 
-def _error(row: int, field: str, code: str) -> ValueError:
-    return ValueError(f"row {row} {field} {code}")
-
-
-def _number(value: object, row: int, field: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
-        raise _error(row, field, "INVALID_NUMBER")
-    try:
-        number = float(value)
-    except (ValueError, OverflowError):
-        raise _error(row, field, "INVALID_NUMBER") from None
-    if not isfinite(number):
-        raise _error(row, field, "NONFINITE")
-    return number
-
-
 def analyze(
-    rows: Sequence[Mapping[str, object]], method: str = "linear"
+    rows: Iterable[Mapping[str, object]], method: str = "linear"
 ) -> dict[str, object]:
     """Return the earliest observed peak and linear area over observed times."""
     if method != "linear":
         raise _error(1, "method", "UNSUPPORTED_METHOD")
-    if not rows:
-        raise _error(1, "profile_id", "EMPTY_PROFILE")
-
-    profile_id = None
-    previous_h = None
+    profile_id, samples = profile(rows, (_CONC, "status"))
     points: list[tuple[float, float]] = []
     warnings: list[str] = []
-    for index, row in enumerate(rows, 1):
-        if not isinstance(row, Mapping):
-            raise _error(index, "row", "INVALID_ROW")
-        for field in ("profile_id", "time_h", _CONC, "status"):
-            if field not in row:
-                raise _error(index, field, "MISSING_FIELD")
-        key = row["profile_id"]
-        if not isinstance(key, str) or not key.strip():
-            raise _error(index, "profile_id", "INVALID_ID")
-        if profile_id is not None and key != profile_id:
-            raise _error(index, "profile_id", "MIXED_PROFILES")
-        profile_id = key
-        time_h = _number(row["time_h"], index, "time_h")
-        if time_h < 0 or (previous_h is not None and time_h <= previous_h):
-            raise _error(index, "time_h", "INVALID_TIME")
-        previous_h = time_h
+    details = []
+    for index, time_h, row in samples:
         status = row["status"]
         if status == "observed":
             conc = _number(row[_CONC], index, _CONC)
@@ -62,6 +30,7 @@ def analyze(
             if row[_CONC] not in (None, ""):
                 raise _error(index, _CONC, "EXPECTED_BLANK")
             code = "BLQ" if status == "blq" else "MISSING"
+            details.append(dict(row=index, field="status", code=code))
             if code not in warnings:
                 warnings.append(code)
         else:
@@ -77,7 +46,7 @@ def analyze(
     else:
         reasons.update(cmax_ng_ml="NO_OBSERVATIONS", tmax_h="NO_OBSERVATIONS")
 
-    if len(points) != len(rows):
+    if len(points) != len(samples):
         reasons[_AUC] = "BLQ_OR_MISSING"
     elif len(points) < 2:
         reasons[_AUC] = "INSUFFICIENT_POINTS"
@@ -100,5 +69,5 @@ def analyze(
         "profile_id": profile_id,
         "metrics": metrics,
         "warnings": warnings,
-        "settings": {"method": method, "missing_reasons": reasons},
+        "settings": {"method": method, "missing_reasons": reasons, "warning_details": details},
     }

@@ -44,7 +44,8 @@ def test_preserve_first_crossing_and_outliers(rows):
     original = deepcopy(rows)
     result = analyze(rows)
     assert result["metrics"]["t50_h"] == 1
-    assert len(result["warnings"]) == 3
+    assert result["warnings"] == ["OUT_OF_RANGE", "DECREASE"]
+    assert len(result["settings"]["warning_details"]) == 3
     assert rows == original
 
 
