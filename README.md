@@ -4,6 +4,10 @@
 
 탐스로신염산염 서방성 펠렛을 첫 사례로 삼는 범용 연구용 분석 도구. 현재는 **설계 및 원장 초기화 단계**다. 엔진 구현과 문헌 검증은 아직 시작 전이다.
 
+## 협업
+
+[상향식 우체통](mailbox/README.md) · [새 우편 양식](mailbox/TEMPLATE.md) · [접수 폴더](mailbox/inbox) · [처리 원장](registers/mailbox.csv)
+
 ## 새 대화에서 시작하기
 
 smoothsea45/PK-IVIVC-Simulator의 최신 main에서 [개발 지침](AGENTS.md)과 [작업 원장](registers/tasks.csv)을 읽고 담당 ID를 선택한다. 각 대화는 저장소를 직접 확인해야 한다.

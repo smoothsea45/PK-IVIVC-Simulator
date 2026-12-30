@@ -9,3 +9,5 @@
 - validation.csv에서 pending을 실제 실행 후 pass 또는 fail로 갱신한다. 실제값과 실행 근거를 남긴다. SYN은 합성 자료 전용이다.
 
 실제 문헌·프로파일·대응 원장은 원문 확인 전까지 빈 상태로 유지한다.
+
+- [mailbox.csv](mailbox.csv)는 00 총괄 전용이다. [처리 절차](../mailbox/README.md)에 따라 우편 ID별 상태와 결정 근거를 기록한다.
