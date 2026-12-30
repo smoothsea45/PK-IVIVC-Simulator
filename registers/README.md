@@ -1,5 +1,7 @@
 # 원장 운영
 
+profiles.csv의 dose_mg와 dose_basis는 PK 전용이다. 기존 용출 검체량과 기준은 notes에 보존하며 PK 투여량으로 전용하지 않는다.
+
 이 디렉터리는 공개된다. 사내 자료와 식별자, 파생값, 파일명, 경로를 모든 원장에서 제외한다. 개발 검증 결과에는 합성값만 기록한다. [오프라인 처리 지침](../docs/OFFLINE_POLICY.md)을 따른다.
 
 - tasks.csv에서 ready → active → review → done 순으로 관리한다. 선행조건 미충족은 waiting으로 표시한다. 완료 시 PR 또는 근거를 기록한다.

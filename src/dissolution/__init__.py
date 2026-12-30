@@ -1,49 +1,25 @@
 """DIS-01. Only final cumulative percentages, with no implicit correction."""
 
-from collections.abc import Iterable, Mapping
-from math import isfinite
+from collections.abc import Iterable
 
-Row = Mapping[str, object]
-
-
-def _number(value: object, row: int, field: str) -> float:
-    if isinstance(value, (int, float, str)) and not isinstance(value, bool):
-        try:
-            number = float(value)
-        except (ValueError, OverflowError):
-            pass
-        else:
-            if isfinite(number):
-                return number
-    raise ValueError(f"row {row} {field} INVALID_NUMBER")
+from ..core import Row, number as _number, profile
 
 
-def _points(rows: Iterable[Row]) -> tuple[str, list[tuple[float, float]], list[str]]:
+def _points(rows: Iterable[Row]) -> tuple[str, list[tuple[float, float]], list[dict]]:
+    profile_id, samples = profile(rows, ("stage", "dissolved_pct"))
     points: list[tuple[float, float]] = []
-    warnings: list[str] = []
-    profile = ""
-    for i, row in enumerate(rows, 1):
-        if not isinstance(row, Mapping):
-            raise ValueError(f"row {i} profile_id INVALID_ROW")
-        name = row.get("profile_id")
-        if not isinstance(name, str) or not name.strip() or (i > 1 and name != profile):
-            raise ValueError(f"row {i} profile_id INVALID_PROFILE")
-        profile = name
-        stage = row.get("stage")
+    details = []
+    for i, t, row in samples:
+        stage = row["stage"]
         if not isinstance(stage, str) or not stage.strip():
             raise ValueError(f"row {i} stage REQUIRED")
-        t = _number(row.get("time_h"), i, "time_h")
-        q = _number(row.get("dissolved_pct"), i, "dissolved_pct")
-        if t < 0 or (points and t <= points[-1][0]):
-            raise ValueError(f"row {i} time_h INVALID_ORDER")
+        q = _number(row["dissolved_pct"], i, "dissolved_pct")
         if not 0 <= q <= 100:
-            warnings.append(f"row {i} dissolved_pct OUT_OF_RANGE")
+            details.append(dict(row=i, field="dissolved_pct", code="OUT_OF_RANGE"))
         if points and q < points[-1][1]:
-            warnings.append(f"row {i} dissolved_pct DECREASE")
+            details.append(dict(row=i, field="dissolved_pct", code="DECREASE"))
         points.append((t, q))
-    if not points:
-        raise ValueError("row 1 profile_id EMPTY")
-    return profile, points, warnings
+    return profile_id, points, details
 
 
 def _first(points: list[tuple[float, float]], target: float) -> tuple[float | None, str]:
@@ -62,9 +38,12 @@ def _first(points: list[tuple[float, float]], target: float) -> tuple[float | No
 
 def analyze(rows: Iterable[Row], targets_pct: Iterable[float] = (50,)) -> dict:
     """First crossings in hours on the original cumulative timeline."""
-    profile, points, warnings = _points(rows)
+    profile_id, points, details = _points(rows)
+    warnings = list(dict.fromkeys(item["code"] for item in details))
     metrics, reasons = {}, {}
     targets = []
+    if isinstance(targets_pct, (str, bytes)) or not isinstance(targets_pct, Iterable):
+        raise ValueError("row 1 targets_pct INVALID_TARGETS")
     for i, value in enumerate(targets_pct, 1):
         x = _number(value, i, "targets_pct")
         if not 0 <= x <= 100:
@@ -78,9 +57,9 @@ def analyze(rows: Iterable[Row], targets_pct: Iterable[float] = (50,)) -> dict:
             reasons[key] = reason
     if not targets:
         raise ValueError("row 1 targets_pct EMPTY")
-    return dict(schema_version="0.1", profile_id=profile, metrics=metrics,
+    return dict(schema_version="0.1", profile_id=profile_id, metrics=metrics,
                 warnings=warnings, settings=dict(method="linear", targets_pct=targets,
-                                                missing_reasons=reasons))
+                                                warning_details=details, missing_reasons=reasons))
 
 
 def buffer_view(rows: Iterable[Row], transfer_h: float) -> list[dict]:

@@ -2,7 +2,8 @@
 
 import re
 
-from . import _number, _points
+from ..core import hours, number as _number
+from . import _points
 
 
 def parse_tsv(text: str, *, time_unit: str) -> dict[str, list[dict]]:
@@ -38,7 +39,7 @@ def parse_tsv(text: str, *, time_unit: str) -> dict[str, list[dict]]:
         cells = [cell.strip() for cell in line.split("\t")]
         if len(cells) != len(header):
             raise ValueError(f"row {i} dissolved_pct COLUMN_COUNT")
-        t = _number(cells[0], i, "time_h") / (60 if time_unit == "min" else 1)
+        t = hours(cells[0], i, time_unit)
         for col, name in enumerate(names, 1):
             q = _number(cells[col].removesuffix("%"), i, "dissolved_pct")
             profiles[name].append(dict(profile_id=name, time_h=t, dissolved_pct=q,
