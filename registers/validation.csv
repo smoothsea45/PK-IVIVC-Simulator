@@ -1,0 +1,6 @@
+case_id,profile_id,metric,expected,unit,absolute_tolerance,actual,status,evidence
+V01,SYN-PK,cmax_ng_ml,4,ng/mL,1e-9,,pending,
+V02,SYN-PK,tmax_h,1,h,1e-9,,pending,
+V03,SYN-PK,auc_first_last_ng_h_ml,8,ng*h/mL,1e-9,,pending,
+V04,SYN-DIS,t50_h,3,h,1e-9,,pending,
+V05,SYN-DIS,t90_h,null,h,,,pending,

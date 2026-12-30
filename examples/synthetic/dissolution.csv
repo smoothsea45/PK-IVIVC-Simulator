@@ -1,0 +1,4 @@
+profile_id,time_h,dissolved_pct,stage
+SYN-DIS,0,0,acid
+SYN-DIS,2,20,acid
+SYN-DIS,4,80,buffer
