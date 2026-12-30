@@ -1,6 +1,7 @@
 """DIS-01. Only final cumulative percentages, with no implicit correction."""
 
 from collections.abc import Iterable
+from math import isfinite
 
 from ..core import Row, number as _number, profile
 
@@ -30,7 +31,12 @@ def _first(points: list[tuple[float, float]], target: float) -> tuple[float | No
         if q == target:
             return t, ""
         if q > target:
-            fraction = (target - q0) / (q - q0)
+            width = q - q0
+            if isfinite(width):
+                fraction = (target - q0) / width
+            else:
+                scale = max(abs(q0), abs(q))
+                fraction = (target / scale - q0 / scale) / (q / scale - q0 / scale)
             return t0 + fraction * (t - t0), ""
         t0, q0 = t, q
     return None, "NOT_REACHED"
@@ -73,6 +79,14 @@ def buffer_view(rows: Iterable[Row], transfer_h: float) -> list[dict]:
     if start < 0 or start > points[-1][0]:
         raise ValueError("row 1 transfer_h OUT_OF_RANGE")
     baseline = next((q for t, q in points if t == start), None)
-    return [dict(time_h=t, elapsed_h=t - start, dissolved_pct=q,
-                 delta_pct_points=None if baseline is None else q - baseline)
-            for t, q in points if t >= start]
+    result = []
+    for t, q in points:
+        if t < start:
+            continue
+        delta = None if baseline is None else q - baseline
+        row = dict(time_h=t, elapsed_h=t - start, dissolved_pct=q,
+                   delta_pct_points=delta)
+        if delta is not None and not isfinite(delta):
+            row.update(delta_pct_points=None, delta_reason="NUMERIC_RANGE")
+        result.append(row)
+    return result

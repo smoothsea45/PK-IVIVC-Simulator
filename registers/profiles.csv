@@ -13,3 +13,5 @@ TAM-CH-ODT-D6.8,SRC-TAM-CH1,dissolution,TAM-CH,TAM-CH-ODT,,,,,,paddle pH 6.8 900
 TAM-CH-Hanmi-Tams-PK,SRC-TAM-CH2,pk,TAM-CH,TAM-CH-Hanmi-Tams,,dog,fasted,0.4,HCl,beagle oral,mean_sd,6,h and ng/mL,,
 TAM-CH-Hanmi-Tams-D1.2,SRC-TAM-CH1,dissolution,TAM-CH,TAM-CH-Hanmi-Tams,,,,,,paddle pH 1.2 900 mL 75 rpm,mean_sd,6,,,Test amount 0.4 mg (HCl).
 TAM-CH-Hanmi-Tams-D6.8,SRC-TAM-CH1,dissolution,TAM-CH,TAM-CH-Hanmi-Tams,,,,,,paddle pH 6.8 900 mL 75 rpm,mean_sd,6,,,Test amount 0.4 mg (HCl).
+TAM-FDA93-MR-PK,SRC-TAM-FDA4,pk,TAM-FDA93,TAM-FDA93-MR,ST617EC,human,fasted,0.4,HCl,oral MR capsule,mean,10,h and ng/mL,,No digitization yet.
+TAM-FDA93-MR-D,SRC-TAM-FDA2,dissolution,TAM-FDA93,TAM-FDA93-MR,ST617EC,,,,,paddle sequential acidic and pH 7.2 media; speed and transition unreadable,mean,,h and % label claim,,No digitization yet.

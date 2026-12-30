@@ -24,7 +24,9 @@ def number(value: object, row: int, field: str) -> float:
     try:
         result = float(value)
     except (ValueError, OverflowError):
-        raise error(row, field, "INVALID_NUMBER") from None
+        result = None
+    if result is None:
+        raise error(row, field, "INVALID_NUMBER")
     if not isfinite(result):
         raise error(row, field, "NONFINITE")
     return result
