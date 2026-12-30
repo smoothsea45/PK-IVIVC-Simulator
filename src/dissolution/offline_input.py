@@ -1,5 +1,7 @@
 """Offline build only. Parse supplied text in memory without accessing clipboard."""
 
+import re
+
 from . import _number, _points
 
 
@@ -18,8 +20,19 @@ def parse_tsv(text: str, *, time_unit: str) -> dict[str, list[dict]]:
     names = header[1:-1] if has_stage else header[1:]
     if not names or not all(names) or len(names) != len(set(names)):
         raise ValueError("row 1 profile_id INVALID_HEADER")
-    if header[0] in ("time_h", "time_min") and header[0] != "time_" + time_unit:
-        raise ValueError("row 1 time_unit CONFLICT")
+    # Plain headers rely on the explicit unit. Check common Excel unit labels.
+    label = header[0].casefold()
+    if label not in ("시간", "경과시간", "time", "t", ""):
+        unit = re.sub(r"^(?:time|경과시간|시간|t(?=[ _(\[]))", "", label)
+        unit = unit.strip(" _()[]")
+        if unit in ("min", "mins", "minute", "minutes", "분"):
+            expected = "min"
+        elif unit in ("h", "hr", "hrs", "hour", "hours", "시간"):
+            expected = "h"
+        else:
+            raise ValueError("row 1 time_unit UNKNOWN")
+        if expected != time_unit:
+            raise ValueError("row 1 time_unit CONFLICT")
     profiles: dict[str, list[dict]] = {name: [] for name in names}
     for i, line in enumerate(lines[1:], 2):
         cells = [cell.strip() for cell in line.split("\t")]
