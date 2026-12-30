@@ -11,3 +11,5 @@
 실제 문헌·프로파일·대응 원장은 원문 확인 전까지 빈 상태로 유지한다.
 
 - [mailbox.csv](mailbox.csv)는 00 총괄 전용이다. [처리 절차](../mailbox/README.md)에 따라 우편 ID별 상태와 결정 근거를 기록한다.
+
+분석 역할을 정하기 전에 [D14 적격성 판정](../docs/ANALYSIS_RULES.md)을 적용한다. hold는 exploratory보다 우선한다. 미배정은 빈칸으로 유지한다.
