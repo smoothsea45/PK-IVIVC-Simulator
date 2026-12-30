@@ -79,3 +79,18 @@ def test_offline_paste():
 def test_bad_paste(text):
     with pytest.raises(ValueError):
         parse_tsv(text, time_unit="h")
+
+
+@pytest.mark.parametrize("label,unit", [
+    ("시간(분)", "h"), ("Time (h)", "min"), ("TIME_MIN", "h"),
+    ("경과시간 [시간]", "min"), ("Time (sec)", "h"), ("초", "min"), ("Time (days)", "h"),
+])
+def test_units_rejected_before_paste(label, unit):
+    with pytest.raises(ValueError, match="row 1 time_unit"):
+        parse_tsv(f"{label}\tA\n60\t1", time_unit=unit)
+
+
+@pytest.mark.parametrize("label", ["시간", "분", "Time [min]", "시간 (분)", "time_min"])
+def test_minute_headers(label):
+    result = parse_tsv(f"{label}\tA\n60\t1", time_unit="min")
+    assert result["A"][0]["time_h"] == 1
