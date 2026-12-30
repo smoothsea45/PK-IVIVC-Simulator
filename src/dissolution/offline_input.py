@@ -18,7 +18,7 @@ def parse_tsv(text: str, *, time_unit: str) -> dict[str, list[dict]]:
     header = [cell.strip() for cell in lines[0].split("\t")]
     has_stage = header[-1].lower() == "stage"
     names = header[1:-1] if has_stage else header[1:]
-    if not names or not all(names) or len(names) != len(set(names)):
+    if any(name.casefold() == "stage" for name in names) or not names or not all(names) or len(names) != len(set(names)):
         raise ValueError("row 1 profile_id INVALID_HEADER")
     # Plain headers rely on the explicit unit. Check common Excel unit labels.
     label = header[0].casefold()
@@ -34,7 +34,7 @@ def parse_tsv(text: str, *, time_unit: str) -> dict[str, list[dict]]:
         if expected != time_unit:
             raise ValueError("row 1 time_unit CONFLICT")
     profiles: dict[str, list[dict]] = {name: [] for name in names}
-    for i, line in enumerate(lines[1:], 2):
+    for i, line in enumerate(lines[1:], 1):
         cells = [cell.strip() for cell in line.split("\t")]
         if len(cells) != len(header):
             raise ValueError(f"row {i} dissolved_pct COLUMN_COUNT")

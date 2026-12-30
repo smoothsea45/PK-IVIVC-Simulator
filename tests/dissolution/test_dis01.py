@@ -94,3 +94,10 @@ def test_units_rejected_before_paste(label, unit):
 def test_minute_headers(label):
     result = parse_tsv(f"{label}\tA\n60\t1", time_unit="min")
     assert result["A"][0]["time_h"] == 1
+
+
+def test_first_data_row_and_reserved_header():
+    with pytest.raises(ValueError, match="row 1 dissolved_pct INVALID_NUMBER"):
+        parse_tsv("time\tA\n0\tbad", time_unit="h")
+    with pytest.raises(ValueError, match="INVALID_HEADER"):
+        parse_tsv("time\tstage\tA\n0\t1\t2", time_unit="h")
