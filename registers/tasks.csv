@@ -1,7 +1,7 @@
 task_id,owner,status,dependency,deliverable,acceptance,pr
 DOC-01,00,done,,초기 규격과 원장,문서 링크와 CSV 구조 검산,
 CORE-01,00,ready,DOC-01,입력 검증,공통 오류 및 단위 테스트,
-LIT-01,01,waiting,문헌 확보,탐스로신 펠렛 자료 목록,출처 위치와 배치 대응 구분,
+LIT-01,01,active,문헌 확보,탐스로신 펠렛 자료 목록,출처 위치와 배치 대응 구분,
 PK-01,02,ready,DOC-01,기본 NCA,SYN-PK 검산,
 DIS-01,03,ready,DOC-01,최종 용출률 보간,SYN-DIS 검산,
 VAL-01,06,ready,DOC-01,독립 테스트 작성,두 예시와 경계값 포함,
