@@ -1,1 +1,15 @@
 profile_id,source_id,kind,study_id,formulation_id,batch_id,species,food_state,dose_mg,dose_basis,condition,summary_type,n,original_units,conversion,notes
+TAM-MX-Test-PK,SRC-TAM-MX2,pk,TAM-MX,TAM-MX-Test,,human,fasted,0.4,HCl,oral,mean_sd,,h and ng/mL,,Dosage form inconsistent. Hold.
+TAM-MX-Test-D6.8,SRC-TAM-MX1,dissolution,TAM-MX,TAM-MX-Test,,,,,,paddle pH 6.8 900 mL 100 rpm,mean_sd,12,h and %,,Test amount 0.4 mg (HCl).
+TAM-MX-Omnic-OCAS-PK,SRC-TAM-MX2,pk,TAM-MX,TAM-MX-Omnic-OCAS,,human,fasted,0.4,HCl,oral,mean_sd,,h and ng/mL,,Dosage form inconsistent. Hold.
+TAM-MX-Omnic-OCAS-D6.8,SRC-TAM-MX1,dissolution,TAM-MX,TAM-MX-Omnic-OCAS,,,,,,paddle pH 6.8 900 mL 100 rpm,mean_sd,12,h and %,,Test amount 0.4 mg (HCl).
+TAM-MA-F8-PK,SRC-TAM-MA2,pk,TAM-MA,TAM-MA-F8,,dog,,0.4,HCl,beagle + famotidine,mean_sd,6,h and ng/mL,,Food state inconsistent. Hold.
+TAM-MA-F8-D7.2,SRC-TAM-MA1,dissolution,TAM-MA,TAM-MA-F8,,,,,,paddle pH 7.2 500 mL 100 rpm,mean_sd,3,h and %,,Test amount 10 mg (HCl).
+TAM-MA-Harnal-PK,SRC-TAM-MA2,pk,TAM-MA,TAM-MA-Harnal,,dog,,0.4,HCl,beagle + famotidine,mean_sd,6,h and ng/mL,,Food state inconsistent. Hold.
+TAM-MA-Harnal-D7.2,SRC-TAM-MA1,dissolution,TAM-MA,TAM-MA-Harnal,,,,,,paddle pH 7.2 500 mL 100 rpm,mean_sd,3,h and %,,Test amount 10 mg (HCl).
+TAM-CH-ODT-PK,SRC-TAM-CH2,pk,TAM-CH,TAM-CH-ODT,,dog,fasted,0.4,HCl,beagle oral,mean_sd,6,h and ng/mL,,
+TAM-CH-ODT-D1.2,SRC-TAM-CH1,dissolution,TAM-CH,TAM-CH-ODT,,,,,,paddle pH 1.2 900 mL 75 rpm,mean_sd,6,,,Test amount 0.4 mg (HCl).
+TAM-CH-ODT-D6.8,SRC-TAM-CH1,dissolution,TAM-CH,TAM-CH-ODT,,,,,,paddle pH 6.8 900 mL 75 rpm,mean_sd,6,,,Test amount 0.4 mg (HCl).
+TAM-CH-Hanmi-Tams-PK,SRC-TAM-CH2,pk,TAM-CH,TAM-CH-Hanmi-Tams,,dog,fasted,0.4,HCl,beagle oral,mean_sd,6,h and ng/mL,,
+TAM-CH-Hanmi-Tams-D1.2,SRC-TAM-CH1,dissolution,TAM-CH,TAM-CH-Hanmi-Tams,,,,,,paddle pH 1.2 900 mL 75 rpm,mean_sd,6,,,Test amount 0.4 mg (HCl).
+TAM-CH-Hanmi-Tams-D6.8,SRC-TAM-CH1,dissolution,TAM-CH,TAM-CH-Hanmi-Tams,,,,,,paddle pH 6.8 900 mL 75 rpm,mean_sd,6,,,Test amount 0.4 mg (HCl).

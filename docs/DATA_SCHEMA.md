@@ -19,3 +19,10 @@ UTF-8 CSV, 한 행은 한 시점이다. 공통 열은 profile_id, time_h이다. 
 | 관측 | lloq_ng_ml | 행별 값 우선, 명시된 분석법 기본값만 대체 사용. BLQ 처리와 별개다 |
 
 미상은 빈칸 또는 null로 유지한다. 값이 없는 항목을 추정하지 않는다. 시험 설계가 필요한 분석에서는 필수 정보가 부족한 경우 해당 분석만 보류하고 사유를 표시한다. 공개 원장에는 비공개 자료를 넣지 않는다. [PK 설계](PK_ENGINE.md)의 합성 사례와 기존 v0.1 예시를 함께 검증한다.
+
+## D13~D16 · 선택 메타데이터
+
+- profile_id에 profile_kind(평균 mean, 개체 subject, 개별 vessel), group_id, n, summary_type, original_units, conversion을 연결한다. 평균 이외 요약은 summary로 구분한다. 원장 ID를 유지한다.
+- PK는 nominal_time_h, actual_time_h와 time_basis를 보존한다. 선택한 기준만 time_h로 보낸다. 시점별 n과 sd_ng_ml은 해당 관측에 둔다.
+- 용출은 vessel_id, condition_id, 검체량과 단위, 전환 목록을 둔다. PK dose_mg와 혼용하지 않는다. stage는 기존 행에 유지한다. 전환 목록은 transfer_h 오름차순이며 단계 시작 시각, 전환 방식, source_id와 위치를 보존한다. 단일 전환도 같은 의미다.
+- 대응 근거는 batch_match, formulation_match, dosage_form_consistency, food_state_consistency, hold_reason과 근거별 source_id·위치를 연결한다. 판정은 [D14](ANALYSIS_RULES.md)를 먼저 적용한다. 신규 필드는 기존 CSV에 강제하지 않는다.

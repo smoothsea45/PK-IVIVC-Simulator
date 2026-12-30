@@ -1,9 +1,25 @@
 task_id,owner,status,dependency,deliverable,acceptance,pr
 DOC-01,00,done,,초기 규격과 원장,문서 링크와 CSV 구조 검산,
 CORE-01,00,ready,DOC-01,입력 검증,공통 오류 및 단위 테스트,
-LIT-01,01,waiting,문헌 확보,탐스로신 펠렛 자료 목록,출처 위치와 배치 대응 구분,
+LIT-01,01,review,문헌 확보,탐스로신 펠렛 자료 목록,출처 위치와 배치 대응 구분,https://github.com/smoothsea45/PK-IVIVC-Simulator/pull/2
 PK-01,02,review,DOC-01,기본 NCA,SYN-PK 검산,https://github.com/smoothsea45/PK-IVIVC-Simulator/pull/3
-DIS-01,03,ready,DOC-01,최종 용출률 보간,SYN-DIS 검산,
+DIS-01,03,review,DOC-01,최종 용출률 보간,SYN-DIS 검산,https://github.com/smoothsea45/PK-IVIVC-Simulator/pull/1
 VAL-01,06,ready,DOC-01,독립 테스트 작성,두 예시와 경계값 포함,
 IV-01,04,waiting,PK-01+DIS-01+LIT-01+VAL-01+CORE-01,제제 순위 탐색,대응 근거와 제외 목록 보고,
 GUI-01,05,waiting,CORE-01+PK-01+DIS-01,입력과 결과 표시,엔진과 화면 수치 일치,
+DB-01,01,ready,DOC-01,두 파일 저장 계층과 스키마,무저장 및 버전 불일치와 복구 검증,
+LIT-02,01,waiting,LIT-01,인체 IV 및 방출별 독립 제제 조사,D14 보류 우선과 독립성 판정,
+PK-02,02,waiting,PK-01,적분 및 부분 AUC,0 경계와 방법별 대조,
+PK-03,02,waiting,PK-02,말단 추정과 외삽,지수 해석해 및 선택 기록,
+PK-04,02,waiting,PK-01+CORE-01,개체별 일괄 분석,평균 배제 및 투여기 분리,
+BE-01,BE,waiting,PK-04,설계별 개체 자료 인계,평균과 필수 정보 누락 차단,
+PK-05,02,waiting,PK-01+CORE-01,구획 모델과 단위응답,식별성 및 상대 응답 구별,
+DIS-02,03,waiting,DIS-01,실측 지표와 전환 파생값,면적과 모멘트 및 경계 검산,
+DIS-03,03,waiting,DIS-02,프로파일 비교,보간 탐색 표시,
+DIS-04,03,waiting,DIS-01,모델 등록과 피팅,검증된 후보만 추천,
+DIS-05,03,waiting,DIS-04+DIS-02,단계별 연속 모델,경계 연속성,
+DIS-06,03,waiting,DIS-02,구간 증분 제공,초기량 포함 질량수지,
+DIS-07,03,waiting,DIS-03,개별 vessel 분석,곡선 단위 재표집,
+DIS-08,03,waiting,DIS-03+LIT-01,조건별 변별력,독립 제제 수와 변동성 구분,
+IV-02,04,waiting,PK-05+DIS-06+IV-01,합성곱과 역합성곱,합성 복원과 독립 예측 검증 분리,
+DIS-09,03,waiting,IV-02+DIS-04,목표 탐색용 가상 곡선,전체 곡선 보존 및 적용 범위 제한,
