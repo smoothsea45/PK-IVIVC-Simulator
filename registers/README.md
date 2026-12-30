@@ -1,5 +1,7 @@
 # 원장 운영
 
+이 디렉터리는 공개된다. 사내 자료와 식별자, 파생값, 파일명, 경로를 모든 원장에서 제외한다. 개발 검증 결과에는 합성값만 기록한다. [오프라인 처리 지침](../docs/OFFLINE_POLICY.md)을 따른다.
+
 - tasks.csv에서 ready → active → review → done 순으로 관리한다. 선행조건 미충족은 waiting으로 표시한다. 완료 시 PR 또는 근거를 기록한다.
 - sources.csv에 근거 위치별 SRC ID와 표 전사, 그래프 추출, 계산, 가정 여부를 남긴다.
 - profiles.csv에서 각 PK 또는 용출 프로파일을 source_id로 연결한다. 미상은 빈칸으로 둔다.
